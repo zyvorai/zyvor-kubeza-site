@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download Zyvor Kubeza: preview build</title>
-<meta name="description" content="A preview build of Zyvor Kubeza is available (v1.2.0). Not generally available. See how to verify a download.">
+<meta name="description" content="A preview build of Zyvor Kubeza is available (v1.2.2). Not generally available. See how to verify a download.">
 <link rel="canonical" href="https://zyvorai.github.io/zyvor-kubeza-site/download.html">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Download Zyvor Kubeza: preview build">
-<meta property="og:description" content="A preview build of Zyvor Kubeza is available (v1.2.0). Not generally available. See how to verify a download.">
+<meta property="og:description" content="A preview build of Zyvor Kubeza is available (v1.2.2). Not generally available. See how to verify a download.">
 <meta property="og:image" content="https://zyvorai.github.io/zyvor-kubeza-site/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -32,19 +32,19 @@
 <div class="page"><div class="wrap narrow">
 <p class="badge">Preview</p>
 <h1>Download</h1>
-<p class="lede">A preview build, v1.2.0, is available. Try it on a disposable Linux VM.</p>
-<div class="cta" style="justify-content:flex-start"><a class="btn primary" href="https://github.com/zyvorai/zyvor-kubeza-site/releases/tag/v1.2.0">Download v1.2.0 (preview)</a><a class="btn ghost" href="mailto:sales@zyvor.dev?subject=Zyvor%20Kubeza%20early%20access">Request early access</a></div>
-<div class="note"><b>Honest status.</b> This is a preview build and a prototype. It has run on test virtual machines, not on physical hardware, and nothing is generally available. A new install uses the built-in pod network, zkube-net, by default; <code>--cni flannel</code> keeps K3s's Flannel. Pick the file for your CPU: <code>zkube_1.2.0_linux_amd64</code> or <code>_arm64</code>; the <code>zyvor-kubeza-bundle-*</code> files are the offline bundles.</div>
+<p class="lede">A preview build, v1.2.2, is available. Try it on a disposable Linux VM.</p>
+<div class="cta" style="justify-content:flex-start"><a class="btn primary" href="https://github.com/zyvorai/zyvor-kubeza-site/releases/tag/v1.2.2">Download v1.2.2 (preview)</a><a class="btn ghost" href="mailto:sales@zyvor.dev?subject=Zyvor%20Kubeza%20early%20access">Request early access</a></div>
+<div class="note"><b>Honest status.</b> This is a preview build and a prototype. It has run on test virtual machines, not on physical hardware, and nothing is generally available. A new install uses the built-in pod network, zkube-net, by default; <code>--cni flannel</code> keeps K3s's Flannel. Pick the file for your CPU: <code>zkube_1.2.2_linux_amd64</code> or <code>_arm64</code>; the <code>zyvor-kubeza-bundle-*</code> files are the offline bundles.</div>
 <h2>Verify a download</h2>
 <p>Every file in the release is signed with cosign (keyless) and listed in <code>checksums.txt</code>, which is signed too. The binaries have an SBOM.</p>
 <h3>1. Signature of the checksum file</h3>
 <pre class="code">cosign verify-blob --bundle checksums.txt.sigstore.json \
-  --certificate-identity https://github.com/zyvorai/zyvor-kubeza/.github/workflows/release.yml@refs/tags/v1.2.0 \
+  --certificate-identity https://github.com/zyvorai/zyvor-kubeza/.github/workflows/release.yml@refs/tags/v1.2.2 \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com checksums.txt</pre>
 <h3>2. Checksums</h3>
 <pre class="code">sha256sum -c --ignore-missing checksums.txt</pre>
 <h3>3. SBOM</h3>
-<pre class="code">less zkube_1.2.0_linux_amd64.sbom.json</pre>
+<pre class="code">less zkube_1.2.2_linux_amd64.sbom.json</pre>
 <h2>Pricing and licence</h2>
 <p>Pricing is at <a href="https://zyvor.dev/pricing">zyvor.dev/pricing</a>. Use is under the Zyvor Production Licence v2.0; a 30-day trial is available on request from sales@zyvor.dev.</p>
 </div></div>
