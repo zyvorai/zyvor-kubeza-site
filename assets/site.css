@@ -112,3 +112,4 @@ footer .cols a{display:block;color:var(--ink-2);padding:3px 0}
 footer p a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
 footer p{margin-top:10px;max-width:900px}
 @media(max-width:700px){footer .cols{grid-template-columns:1fr 1fr}}
+.shot{margin:56px auto 0;max-width:980px}.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.18)}.shot figcaption{margin-top:14px;text-align:center;font-size:14px;color:var(--ink-2)}
