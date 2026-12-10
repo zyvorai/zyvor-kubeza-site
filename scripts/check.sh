@@ -37,6 +37,7 @@ done | tee /tmp/zkube_check.$$ ; grep -q FAIL /tmp/zkube_check.$$ && fail=1; rm 
 ext=$(cat $pages assets/site.css assets/site.js favicon.svg og-image.svg | grep -o -E 'https?://[^"'"'"' )<>]+' | sort -u)
 for u in $ext; do
   case "$u" in
+    https://token.actions.githubusercontent.com) ;; # only as text: the OIDC issuer in the cosign verify command
     https://github.com/*|https://zyvor.dev/*|https://zyvorai.github.io/zyvor-kubeza-site*|http://www.w3.org/2000/svg) ;;
     *) bad "external URL not allowed: $u";;
   esac

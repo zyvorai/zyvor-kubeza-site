@@ -2,7 +2,7 @@
 
 Kubernetes for the edge, made calm. Early preview.
 
-This repository hosts the public site (GitHub Pages, branch main, path `/`, no build step) and, later, the binary releases for Zyvor Kubeza. No binary has been released yet; to request early access, write to sales@zyvor.dev. Zyvor Kubeza is built on K3s; K3s is a trademark of SUSE and Zyvor Kubeza is not affiliated with SUSE or Rancher.
+This repository hosts the public site (GitHub Pages, branch main, path `/`, no build step) and the binary releases for Zyvor Kubeza. The latest is v1.2.0, a preview build (see Releases); for early access or questions, write to sales@zyvor.dev. Zyvor Kubeza is built on K3s; K3s is a trademark of SUSE and Zyvor Kubeza is not affiliated with SUSE or Rancher.
 
 Run `sh scripts/check.sh` to verify links, metadata, external URLs and the sitemap.
 
