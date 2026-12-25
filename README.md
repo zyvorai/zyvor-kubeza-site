@@ -2,6 +2,8 @@
 
 # Zyvor Kubeza
 
+<p align="center"><b>A small Kubernetes for small places.</b></p>
+
 Kubernetes for the edge, made calm: a K3s-based distribution for people who run small clusters on Linux hosts. [Website](https://zyvorai.github.io/zyvor-kubeza-site/) &nbsp;·&nbsp; [Releases](https://github.com/zyvorai/zyvor-kubeza-site/releases)
 
 **Status: early preview.** It is a prototype that has run on test virtual machines, not on physical hardware. Every release is marked as a pre-release.
@@ -17,6 +19,15 @@ ZKUBE_BASE_URL=$base sh install.sh      # download, check SHA-256, then `sudo zk
 ```
 
 Set `ZKUBE_BASE_URL` as shown: without it the script looks in the private source repository and the download fails. Add `--download-only` to fetch and check without installing. The script checks SHA-256 only; to check signatures, follow the cosign command in the [release notes](https://github.com/zyvorai/zyvor-kubeza-site/releases). Offline bundles are on the same release.
+
+## Install path
+
+```mermaid
+flowchart LR
+  A[install.sh] --> B[Download the release] --> C{SHA-256 matches?}
+  C -- yes --> D["sudo zkube up"] --> E[K3s-based cluster]
+  C -- no --> F[Stop]
+```
 
 ## This repository
 
