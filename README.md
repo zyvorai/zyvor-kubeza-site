@@ -2,11 +2,25 @@
 
 # Zyvor Kubeza
 
-Kubernetes for the edge, made calm. Early preview.
+Kubernetes for the edge, made calm: a K3s-based distribution for people who run small clusters on Linux hosts. [Website](https://zyvorai.github.io/zyvor-kubeza-site/) &nbsp;·&nbsp; [Releases](https://github.com/zyvorai/zyvor-kubeza-site/releases)
 
-This repository hosts the public site (GitHub Pages, branch main, path `/`, no build step) and the binary releases for Zyvor Kubeza. The latest is v1.2.3, a preview build (see Releases); for early access or questions, write to sales@zyvor.dev. Zyvor Kubeza is built on K3s; K3s is a trademark of SUSE and Zyvor Kubeza is not affiliated with SUSE or Rancher.
+**Status: early preview.** It is a prototype that has run on test virtual machines, not on physical hardware. Every release is marked as a pre-release.
 
-Run `sh scripts/check.sh` to verify links, metadata, external URLs and the sitemap.
+## Quickstart
+
+On a disposable Linux VM (amd64 or arm64) with `curl` and `sudo`:
+
+```bash
+base=https://github.com/zyvorai/zyvor-kubeza-site/releases/download/v1.2.3
+curl -fsSLO $base/install.sh
+ZKUBE_BASE_URL=$base sh install.sh      # download, check SHA-256, then `sudo zkube up`
+```
+
+Set `ZKUBE_BASE_URL` as shown: without it the script looks in the private source repository and the download fails. Add `--download-only` to fetch and check without installing. The script checks SHA-256 only; to check signatures, follow the cosign command in the [release notes](https://github.com/zyvorai/zyvor-kubeza-site/releases). Offline bundles are on the same release.
+
+## This repository
+
+It holds the public site (GitHub Pages, branch `main`, path `/`, no build step) and the binary releases. Run `sh scripts/check.sh` to verify links, metadata, external URLs and the sitemap. For early access or questions, write to sales@zyvor.dev. Zyvor Kubeza is built on K3s; K3s is a trademark of SUSE and Zyvor Kubeza is not affiliated with SUSE or Rancher.
 
 ## License
 
