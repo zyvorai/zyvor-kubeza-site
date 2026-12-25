@@ -1,3 +1,5 @@
+<img src="docs/assets/hero.svg" width="100%" alt="Zyvor Kubeza: Kubernetes for the edge, made calm.">
+
 # Zyvor Kubeza
 
 Kubernetes for the edge, made calm. Early preview.
