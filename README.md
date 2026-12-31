@@ -13,7 +13,7 @@ Kubernetes for the edge, made calm: a K3s-based distribution for people who run 
 On a disposable Linux VM (amd64 or arm64) with `curl` and `sudo`:
 
 ```bash
-base=https://github.com/zyvorai/zyvor-kubeza-site/releases/download/v1.2.3
+base=https://github.com/zyvorai/zyvor-kubeza-site/releases/download/v1.3.0
 curl -fsSLO $base/install.sh
 ZKUBE_BASE_URL=$base sh install.sh      # download, check SHA-256, then `sudo zkube up`
 ```

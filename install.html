@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Install Zyvor Kubeza (Preview) quickstart</title>
-<meta name="description" content="A quickstart for the planned Zyvor Kubeza CLI: preflight, plan, install server and doctor. Preview build available.">
+<meta name="description" content="Install Zyvor Kubeza v1.3.0 (preview) on Linux: download, install, check, upgrade and uninstall.">
 <link rel="canonical" href="https://zyvorai.github.io/zyvor-kubeza-site/install.html">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Install Zyvor Kubeza (Preview) quickstart">
-<meta property="og:description" content="A quickstart for the planned Zyvor Kubeza CLI: preflight, plan, install server and doctor. Preview build available.">
+<meta property="og:description" content="Install Zyvor Kubeza v1.3.0 (preview) on Linux: download, install, check, upgrade and uninstall.">
 <meta property="og:image" content="https://zyvorai.github.io/zyvor-kubeza-site/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -31,23 +31,36 @@
 <main id="main">
 <div class="page"><div class="wrap narrow">
 <p class="badge">Preview</p>
-<h1>Quickstart</h1>
-<p class="lede">Four commands from a bare Linux host to a checked cluster. A preview build is on the <a href="download.html">download page</a>; the output shown here is illustrative.</p>
-<div class="note"><b>Preview.</b> Command names and output may change before the first build. Get the preview build from the <a href="download.html">download page</a>.</div>
-<h2>1. Check the host</h2>
-<p>Preflight inspects the machine and reports what to fix. It changes nothing.</p>
-<pre class="code">zkube preflight</pre>
-<h2>2. Review the plan</h2>
-<p>Choose a solution profile and see exactly what an install would do.</p>
-<pre class="code">zkube plan --profile edge-retail</pre>
-<h2>3. Install the server</h2>
-<p>Installs from a verified bundle. For sites without internet, use an offline signed bundle.</p>
-<pre class="code">sudo zkube install server</pre>
-<h2>4. Run the doctor</h2>
-<p>Confirms that the cluster, gateway and hardening are in the state the plan described.</p>
-<pre class="code">zkube doctor</pre>
-<h2>What next</h2>
-<ul><li>Read the <a href="docs.html">concepts and command overview</a>.</li><li>See how releases will be <a href="download.html">verified</a>.</li></ul>
+<h1>Install</h1>
+<p class="lede">From a bare Linux machine to a checked single-node cluster. Try it on a disposable VM first.</p>
+<h2>You need</h2>
+<ul><li>Linux on amd64 or arm64 with systemd, and root access.</li><li><code>curl</code>, and HTTPS access to github.com (or use an offline bundle).</li><li>Free ports 80 and 443 if the gateway should serve on them.</li></ul>
+<h2>1. Download and install</h2>
+<pre class="code">base=https://github.com/zyvorai/zyvor-kubeza-site/releases/download/v1.3.0
+curl -fsSLO $base/install.sh
+ZKUBE_BASE_URL=$base sh install.sh</pre>
+<p>The script downloads the program, checks its SHA-256 and runs <code>sudo zkube up</code>, which chooses settings for the machine and explains them. Set <code>ZKUBE_BASE_URL</code> as shown. Add <code>--download-only</code> to fetch and check without installing. The script does not check signatures; <a href="download.html">verify them yourself</a> with cosign.</p>
+<h2>2. Check the cluster</h2>
+<pre class="code">sudo zkube doctor --smoke
+sudo zkube kubectl get nodes</pre>
+<h2>Or choose each setting yourself</h2>
+<pre class="code">zkube preflight                  # check the machine; changes nothing
+zkube plan server                # show what install would do; changes nothing
+sudo zkube install server</pre>
+<h2>Upgrade an installed node to v1.3.0</h2>
+<p>Download the new program, run its upgrade, then put it in place of the installed one (the upgrade does not replace <code>/usr/local/bin/zkube</code>):</p>
+<pre class="code">base=https://github.com/zyvorai/zyvor-kubeza-site/releases/download/v1.3.0
+curl -fsSLO $base/install.sh
+ZKUBE_BASE_URL=$base ZKUBE_DIR=$HOME/zkube-1.3.0 sh install.sh --download-only
+new=$HOME/zkube-1.3.0/unpacked/zkube
+sudo $new upgrade plan
+sudo $new upgrade apply
+sudo install -m 0755 $new /usr/local/bin/zkube</pre>
+<div class="note"><b>Reboot once after upgrading to v1.3.0.</b> The upgrade rewrites the K3s service file and, on Ubuntu 26.04, adds an AppArmor rule. Both take full effect after a reboot, which recreates the pods on that node. Back up first: <code>sudo zkube backup now</code>.</div>
+<h2>Uninstall</h2>
+<pre class="code">sudo zkube uninstall          # dry run: lists what would go
+sudo zkube uninstall --yes</pre>
+<p>Cluster data is kept unless you add <code>--purge-data</code>.</p>
 </div></div>
 </main>
 <footer><div class="wrap">

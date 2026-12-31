@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zyvor Kubeza docs: concepts and commands (Preview)</title>
-<meta name="description" content="Concepts and a command overview for Zyvor Kubeza: profiles, bundles, licence, hardening, upgrades and backups. Preview documentation.">
+<meta name="description" content="Concepts and commands of Zyvor Kubeza v1.3.0 (preview).">
 <link rel="canonical" href="https://zyvorai.github.io/zyvor-kubeza-site/docs.html">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Zyvor Kubeza docs: concepts and commands (Preview)">
-<meta property="og:description" content="Concepts and a command overview for Zyvor Kubeza: profiles, bundles, licence, hardening, upgrades and backups. Preview documentation.">
+<meta property="og:description" content="Concepts and commands of Zyvor Kubeza v1.3.0 (preview).">
 <meta property="og:image" content="https://zyvorai.github.io/zyvor-kubeza-site/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -32,29 +32,31 @@
 <div class="page"><div class="wrap narrow">
 <p class="badge">Preview</p>
 <h1>Docs</h1>
-<p class="lede">An overview of the ideas and commands. Full documentation will arrive with the first build; commands here are planned and may change.</p>
+<p class="lede">Concepts and commands as of v1.3.0. Run <code>zkube help &lt;command&gt;</code> for every flag.</p>
 <h2>Concepts</h2>
 <h3>Built on K3s</h3><p>Zyvor Kubeza is built on K3s and is not K3s. K3s is a trademark of SUSE; Zyvor Kubeza is not affiliated with SUSE or Rancher.</p>
+<h3>Networking</h3><p>A new install uses <code>zkube-net</code>, the built-in pod network. <code>--cni flannel</code> keeps K3s's Flannel; hosts with Docker's FORWARD DROP policy and dual-stack clusters need it.</p>
 <h3>Setura Gateway</h3><p>The Setura Gateway API controller is built in instead of Traefik. Routing is configured with Gateway API resources.</p>
-<h3>Netra (optional)</h3><p>eBPF network observability you can enable per cluster.</p>
-<h3>Profiles</h3><p>Edge Retail, Private Cloud with VMs, GPU AI, Factory Edge and Hospital Edge: starting points for add-ons and hardening.</p>
-<h3>Bundles</h3><p>Signed archives for offline install and upgrade, verified before use.</p>
+<h3>Add-ons and profiles</h3><p>Add-ons are optional components from pinned charts; most are previews and some need a licence. v1.3.0 adds <code>snapshot-controller</code> (CSI volume snapshots) and <code>rook-ceph</code> (the Ceph operator; you create the Ceph cluster and choose its disks). We have not yet run these two on a cluster. Profiles are starting sets of settings and add-ons.</p>
+<h3>Protection from other load</h3><p>K3s runs in its own <code>zkube.slice</code> with CPU and IO priority and protected memory, and a new install reserves CPU and memory for the system. This lowers the risk from heavy load; it does not remove it.</p>
 <h3>Licence</h3><p>A signed offline licence, verified locally. It never stops a running cluster.</p>
 <h2>Commands</h2>
 <div class="tablewrap"><table>
 <thead><tr><th>Command</th><th>Purpose</th></tr></thead><tbody>
-<tr><td><code>zkube preflight</code></td><td>Check the host before install.</td></tr>
-<tr><td><code>zkube plan</code></td><td>Show what an install would do. Changes nothing.</td></tr>
-<tr><td><code>zkube install server</code></td><td>Install a server node.</td></tr>
-<tr><td><code>zkube doctor</code></td><td>Check cluster health and configuration.</td></tr>
-<tr><td><code>zkube upgrade</code></td><td>Upgrade, with automatic rollback on failure.</td></tr>
-<tr><td><code>zkube backup</code> / <code>restore</code></td><td>Back up and perform a verified restore.</td></tr>
-<tr><td><code>zkube harden</code></td><td>Apply hardening and export an auditor evidence bundle.</td></tr>
-<tr><td><code>zkube addon</code></td><td>Enable and manage add-ons.</td></tr>
+<tr><td><code>zkube up</code></td><td>Install on this machine in one step.</td></tr>
+<tr><td><code>zkube preflight</code> / <code>plan</code></td><td>Check the machine, and show what an install would do.</td></tr>
+<tr><td><code>zkube install server|agent</code></td><td>Set up a server, or join an agent.</td></tr>
+<tr><td><code>zkube doctor</code></td><td>Check the node, the CRDs and the gateway.</td></tr>
+<tr><td><code>zkube kubectl</code></td><td>Run kubectl against this server's cluster.</td></tr>
+<tr><td><code>zkube upgrade plan|apply|status|rollback</code></td><td>Upgrade with a snapshot, a health gate and a rollback.</td></tr>
+<tr><td><code>zkube backup</code> / <code>restore</code></td><td>Back up the datastore and restore it.</td></tr>
+<tr><td><code>zkube audit</code> / <code>harden</code></td><td>Audit against hardening controls, and apply the safe fixes.</td></tr>
+<tr><td><code>zkube addon list|enable|disable</code></td><td>Manage add-ons.</td></tr>
+<tr><td><code>zkube bundle</code> / <code>verify bundle</code></td><td>Build and verify offline bundles.</td></tr>
+<tr><td><code>zkube uninstall</code></td><td>Remove what zkube installed, and nothing else.</td></tr>
 </tbody></table></div>
-<p>Exact subcommands and flags for everything beyond preflight, plan, install and doctor are not final.</p>
 <h2>Links</h2>
-<ul><li><a href="install.html">Quickstart</a></li><li><a href="download.html">Download and verification</a></li><li><a href="security.html">Security</a></li><li><a href="https://zyvor.dev/pricing">Pricing</a></li></ul>
+<ul><li><a href="install.html">Install and upgrade</a></li><li><a href="download.html">Download and verification</a></li><li><a href="security.html">Security</a></li><li><a href="https://github.com/zyvorai/zyvor-kubeza-site/releases/tag/v1.3.0">v1.3.0 release notes</a></li><li><a href="https://zyvor.dev/pricing">Pricing</a></li></ul>
 </div></div>
 </main>
 <footer><div class="wrap">

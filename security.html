@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zyvor Kubeza security: verification and disclosure</title>
-<meta name="description" content="What Zyvor Kubeza verifies and pins, how releases are planned to be signed, and how to report a vulnerability.">
+<meta name="description" content="How Zyvor Kubeza releases are signed and verified, hardening, and how to report a vulnerability.">
 <link rel="canonical" href="https://zyvorai.github.io/zyvor-kubeza-site/security.html">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Zyvor Kubeza security: verification and disclosure">
-<meta property="og:description" content="What Zyvor Kubeza verifies and pins, how releases are planned to be signed, and how to report a vulnerability.">
+<meta property="og:description" content="How Zyvor Kubeza releases are signed and verified, hardening, and how to report a vulnerability.">
 <meta property="og:image" content="https://zyvorai.github.io/zyvor-kubeza-site/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -32,13 +32,14 @@
 <div class="page"><div class="wrap narrow">
 <p class="badge">Preview</p>
 <h1>Security</h1>
-<p class="lede">Verify before you trust. This page describes the design goals of the preview, not a certification.</p>
+<p class="lede">Verify before you trust. This describes a preview, not a certification.</p>
 <h2>What is verified and pinned</h2>
-<ul><li>Bundles are signature-checked before install or upgrade.</li><li>Components are pinned to the versions a release was tested with.</li><li>The licence is signed and verified locally, with no call home.</li></ul>
-<h2>How releases will be signed</h2>
-<p>Each release is planned to publish checksums, a detached signature and an SBOM. The signing method and public key will be documented on the <a href="download.html">download page</a> with the first build.</p>
-<h2>Hardening evidence</h2>
-<p>Hardening profiles can export an evidence bundle describing what was configured, for your auditors.</p>
+<ul><li>Every release file is signed with cosign (keyless) and listed in a signed <code>checksums.txt</code>.</li><li>The binaries come with an SBOM.</li><li>Install and upgrade check each downloaded K3s file against a pinned SHA-256.</li><li>Offline bundles are verified before use.</li><li>The licence is signed and verified locally, with no call home.</li></ul>
+<p>How to check the signatures: <a href="download.html">download page</a>.</p>
+<h2>Ubuntu 26.04 and AppArmor</h2>
+<p>Ubuntu 26.04 stacks container AppArmor labels, which stops processes in a container signalling each other: virtual machines under KubeVirt do not start and some databases can hang. From v1.3.0, Kubeza adds a narrow AppArmor rule on kernels that do this. Containers stay confined and the kernel setting is not changed.</p>
+<h2>Hardening</h2>
+<p><code>zkube audit</code> checks a node against the hardening controls without changing it, and <code>zkube harden</code> applies the safe fixes and can roll them back.</p>
 <h2>Reporting a vulnerability</h2>
 <p>Write to <a href="mailto:security@zyvor.dev">security@zyvor.dev</a>. Please include affected versions and steps to reproduce, and allow us reasonable time to respond before public disclosure.</p>
 <div class="note">Zyvor Kubeza is built on K3s and is not affiliated with SUSE or Rancher. Issues in upstream components should also be reported to their maintainers.</div>

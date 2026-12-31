@@ -72,7 +72,7 @@
 <section id="features"><div class="wrap">
 <p class="kicker reveal">Features</p>
 <h2 class="reveal">Everything one binary can carry.</h2>
-<p class="sub reveal">All of it is in early preview and described as planned behaviour.</p>
+<p class="sub reveal">All of it is in early preview and may change.</p>
 <div class="grid">
 <div class="card reveal"><h3>One <code>zkube</code> binary</h3><p>Install, join nodes, upgrade, back up, restore and audit from a single command line.</p></div>
 <div class="card reveal"><h3>Upgrades with automatic rollback</h3><p>If the cluster is not healthy after an upgrade, Kubeza returns to the previous version for you.</p></div>
@@ -121,7 +121,7 @@
 <h2 class="reveal">Verify first. Then run. Offline if you must.</h2>
 <p class="sub reveal">Every artefact is meant to be checked before it is trusted, and nothing needs the internet to work once it is on site.</p>
 <div class="grid two">
-<div class="card reveal"><h3>Signed and checked</h3><p>Releases are planned to ship with checksums, a signature and an SBOM, and the installer verifies bundles before it uses them.</p></div>
+<div class="card reveal"><h3>Signed and checked</h3><p>Releases ship with signed checksums and SBOMs, and offline bundles are verified before use.</p></div>
 <div class="card reveal"><h3>Offline from the start</h3><p>Signed offline bundles let you install and upgrade sites with no outbound access.</p></div>
 </div>
 <p class="sub reveal"><a href="security.html">Read the security page</a></p>
@@ -144,17 +144,17 @@
 <p class="kicker reveal">FAQ</p>
 <h2 class="reveal">Questions, answered plainly.</h2>
 <div class="faq">
-<details><summary>Is Zyvor Kubeza available today?</summary><p>As a preview, yes: v1.2.3 is a prototype build for test machines, not generally available. Get it from the <a href="download.html">download page</a>.</p></details>
+<details><summary>Is Zyvor Kubeza available today?</summary><p>As a preview, yes: v1.3.0 is a prototype build for test machines, not generally available. Get it from the <a href="download.html">download page</a>.</p></details>
 <details><summary>Is it K3s?</summary><p>No. Zyvor Kubeza is built on K3s and adds its own tooling and components. K3s is a trademark of SUSE, and Zyvor Kubeza is not affiliated with SUSE or Rancher.</p></details>
 <details><summary>Why Setura instead of Traefik?</summary><p>Setura is a Gateway API controller from Zyvor that is built into the distribution, so ingress uses the standard Gateway API from the start.</p></details>
 <details><summary>What happens if my licence expires?</summary><p>Your running cluster keeps running. The licence is signed and verified offline and never stops a running cluster.</p></details>
-<details><summary>Does it work without internet?</summary><p>That is the plan: offline signed bundles for install and upgrade. This is part of the preview.</p></details>
+<details><summary>Does it work without internet?</summary><p>Offline signed bundles for install and upgrade are part of the preview. The bundle upgrade has not been run on a real machine.</p></details>
 <details><summary>What does it cost?</summary><p>See <a href="https://zyvor.dev/pricing">zyvor.dev/pricing</a> or write to <a href="mailto:sales@zyvor.dev">sales@zyvor.dev</a>.</p></details>
 </div></div></section>
 
 <section><div class="wrap" style="text-align:center">
 <h2 class="reveal">Be early.</h2>
-<p class="sub reveal">The first preview build is on its way.</p>
+<p class="sub reveal">The v1.3.0 preview is available.</p>
 <div class="cta"><a class="btn primary" href="download.html">Request early access</a></div>
 </div></section>
 </main>
